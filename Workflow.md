@@ -12,24 +12,14 @@ If your PR is meant to resolve an issue mention it using it's number, like [#7](
 
 Either way, add a short description of what the PR is about. You can just copy or quote the one from the issue, if there's one.
 
-# I think my PR is ready. What do I do next?
+# I think my Pull Request is ready. What do I do next?
 
-Mark it with the `needs review` label first. The reviewer might have some comments and/or feedback. Once you both agree the PR is ready she'll try to merge it as described below.
+Mark it with the `needs review` label first. The reviewer might have some comments and/or feedback. Once you both agree the PR is ready she'll try to merge it using our merge script (`tool/merge` in the repo).
 
-She might ask you to rebase the branch atop the current master. It's ok to force push the rebased version. Nobody should start work off of something that's in review.
+She's going to ask you to rebase the branch atop the current master if the merge script fails. It's ok to force push the rebased version. Nobody should start work off of something that's in review.
 
-# How do I merge a PR?
+# How do I use the merge script?
 
-Do *not* use the web interface.
+Checkout the branch you wish to merge into master and run `./tools/merge` (this requires a Unix shell; try Git Bash if you're on Windows). If it fails ask the author of the branch to do a manual rebase on top of master and try it again. Once it succedes, push the newly merged master.
 
-Check that the branch starts atop the current `master`. If it doesn't try to rebase it. If it fails or requires manual intervention, ask the submitter to clean things up. It's their responsibility, not yours.
-
-Next, checkout the current master and do a merge with the `--no-ff` option. Finally, push the new master to the central repository.
-
-If it fails, do *not* force the push. Instead:
-
-* fetch changes from the central repository
-* force reset your local master to the last common point with the remote one
-* fast-forward it to the remote one
-* ask the submitter to rebase atop the new remote master and push the new version of his branch
-* repeat the procedure from it's start.
+Never force a push to master.
